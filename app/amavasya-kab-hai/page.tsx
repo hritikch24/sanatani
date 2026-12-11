@@ -7,6 +7,7 @@ import { fmtGeneratedDate, upcomingIntervals } from '../lib/tithi-schedule';
 export const revalidate = 21600;
 
 export const metadata = lunarMetadata({
+  hold: true,
   path: '/amavasya-kab-hai',
   title: 'अमावस्या कब है? अगले 12 महीनों की तिथि और नए चंद्र का क्षण | सनातन परिवार',
   description: 'अगले 12 महीनों की अमावस्या तिथि का आरंभ-अंत और नए चंद्र का अनुमानित क्षण (IST), सूर्योदय-दिन और 12 नगरों की तुलना। श्राद्ध या पूजा-मुहूर्त नहीं।',

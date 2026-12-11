@@ -7,6 +7,7 @@ import { fmtGeneratedDate, upcomingIntervals } from '../lib/tithi-schedule';
 export const revalidate = 21600;
 
 export const metadata = lunarMetadata({
+  hold: true,
   path: '/ekadashi-kab-hai',
   title: 'एकादशी कब है? अगले 12 महीनों की तिथि और समय (IST) | सनातन परिवार',
   description: 'अगले 12 महीनों की शुक्ल-कृष्ण एकादशी का तिथि-आरंभ और अंत (IST), नई दिल्ली के सूर्योदय का दिन और 12 नगरों की तुलना। अनुमानित; व्रत-दिन नहीं।',

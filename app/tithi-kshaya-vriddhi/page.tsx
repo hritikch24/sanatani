@@ -9,6 +9,7 @@ import {
 export const revalidate = 21600;
 
 export const metadata = lunarMetadata({
+  hold: true,
   path: '/tithi-kshaya-vriddhi',
   title: 'तिथि क्षय और वृद्धि क्या है? अगले 12 महीनों के उदाहरण | सनातन परिवार',
   description: 'तिथि क्षय-वृद्धि का अर्थ, तिथि की अवधि 20 से 27 घंटे क्यों बदलती है, और नई दिल्ली के सूर्योदय पर अगले 12 महीनों में कौन-सी तिथि छूटती या दोहराई जाती है।',

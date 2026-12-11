@@ -82,13 +82,16 @@ export const LUNAR_SOURCES = {
   },
 } satisfies Record<string, GuideSource>;
 
-export function lunarMetadata({ path, title, description, imageAlt = 'सनातन परिवार — चंद्र कैलेंडर के हिंदी मार्गदर्शक' }: {
+export function lunarMetadata({ path, title, description, imageAlt = 'सनातन परिवार — चंद्र कैलेंडर के हिंदी मार्गदर्शक', hold = false }: {
   path: GuidePath;
   title: string;
   description: string;
   imageAlt?: string;
+  /** Computed-time pages awaiting a qualified panchang reviewer (docs/seo-growth.md rule 5): keep out of search until signed off. */
+  hold?: boolean;
 }): Metadata {
   return {
+    ...(hold ? { robots: { index: false, follow: true } } : {}),
     title,
     description,
     alternates: { canonical: path, languages: { 'hi-IN': path, 'x-default': path } },

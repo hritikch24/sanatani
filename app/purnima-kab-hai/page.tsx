@@ -7,6 +7,7 @@ import { fmtGeneratedDate, upcomingIntervals } from '../lib/tithi-schedule';
 export const revalidate = 21600;
 
 export const metadata = lunarMetadata({
+  hold: true,
   path: '/purnima-kab-hai',
   title: 'पूर्णिमा कब है? अगले 12 महीनों की तिथि और पूर्ण चंद्र का क्षण | सनातन परिवार',
   description: 'अगले 12 महीनों की पूर्णिमा तिथि का आरंभ-अंत और पूर्ण चंद्र का अनुमानित क्षण (IST), सूर्योदय-दिन और 12 नगरों की तुलना। व्रत या पूजा-मुहूर्त नहीं।',
