@@ -6,6 +6,14 @@ const nextConfig = {
   reactStrictMode: true,
   images: { formats: ['image/avif', 'image/webp'] },
 
+  async redirects() {
+    // /index is not a route, but old links and crawlers may request it: send them to the canonical homepage.
+    return [
+      { source: '/index', destination: '/', permanent: true },
+      { source: '/index.html', destination: '/', permanent: true },
+    ];
+  },
+
   async headers() {
     return [
       {

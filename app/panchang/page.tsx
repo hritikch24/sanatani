@@ -47,7 +47,8 @@ export default async function PanchangPage({ searchParams }: Props) {
         <p>तिथि सूर्य और चंद्रमा की भूकेन्द्रीय क्रान्तिवृत्तीय देशान्तर दूरी के प्रत्येक 12° खंड से बनती है। गणना चुने हुए शहर के सूर्योदय पर की जाती है; सूर्योदय उपलब्ध न हो तो सुबह 06:00 IST लिया जाता है। समय भारतीय मानक समय (Asia/Kolkata) में हैं।</p>
         <p>गणना <a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener noreferrer">Astronomy Engine</a> के सूर्य–चंद्र मॉडल से स्थानीय रूप से होती है। सूर्योदय में मानक वायुमण्डलीय अपवर्तन और समुद्र-तल ऊँचाई मानी गई है; वास्तविक क्षितिज, मौसम और ऊँचाई से अंतर आ सकता है। मिनट तक दिखाए गए समय अनुमानित हैं।</p>
         <p>यह पूर्ण धार्मिक पंचांग नहीं है। नक्षत्र, योग, करण, चंद्र मास, पर्व-निर्णय, मुहूर्त और व्रत-पारण यहाँ नहीं निकाले जाते। एकादशी या पूर्णिमा का तिथि संकेत स्वतः व्रत का दिन नहीं बताता। पूजा और व्रत के लिए <a href="https://www.drikpanchang.com/panchang/day-panchang.html" target="_blank" rel="noopener noreferrer">स्थान-आधारित मान्य पंचांग</a> से पुष्टि करें।</p>
-        <p><Link href="/tithi">तिथि और पक्ष को समझें →</Link> · <Link href="/hindu-calendar">महीने की सभी तिथियाँ देखें →</Link></p>
+        <p><Link href="/tithi">तिथि और पक्ष को समझें →</Link> · <Link href="/hindu-calendar">महीने की सभी तिथियाँ देखें →</Link> · <Link href="/panchang-kaise-padhen">पंचांग कैसे पढ़ें →</Link></p>
+        <p>अगले 12 महीनों के तिथि-अंतराल: <Link href="/ekadashi-kab-hai">एकादशी</Link> · <Link href="/purnima-kab-hai">पूर्णिमा</Link> · <Link href="/amavasya-kab-hai">अमावस्या</Link> · <Link href="/tithi-kshaya-vriddhi">क्षय और वृद्धि</Link></p>
       </section>
       <section className="faq-sec">
         <h2 className="faq-title">तिथि से जुड़े प्रश्न</h2>

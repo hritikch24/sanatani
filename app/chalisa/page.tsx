@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { SacredStrip, SiteNav, SiteFooter, Crumbs, JoinBand, RelatedLinks, Ld, articleLd, crumbLd, faqLd } from '../components/SiteChrome';
 
 export const metadata: Metadata = {
@@ -144,6 +145,7 @@ export default function ChalisaPage() {
             <p>
               भक्ति का मूल भाव श्रद्धा है, नियम की कठोरता नहीं। यदि किसी दिन विधि पूरी न हो सके,
               तो केवल श्रद्धा से किया गया स्मरण भी उतना ही मूल्यवान है।
+              हनुमान जी की आरती का पाठ <Link href="/aarti-sangrah#hanuman">आरती संग्रह</Link> में है।
             </p>
           </div>
         </section>

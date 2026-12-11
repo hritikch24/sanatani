@@ -20,6 +20,21 @@ Primary language: Hindi (hi-IN).
 - [एकादशी / Ekadashi](https://sanatanparivar.in/ekadashi): Ekadashi reference.
 - [पूर्णिमा / Purnima](https://sanatanparivar.in/purnima): Full-moon reference.
 - [अमावस्या / Amavasya](https://sanatanparivar.in/amavasya): New-moon reference.
+- [एकादशी कब है / Upcoming Ekadashi intervals](https://sanatanparivar.in/ekadashi-kab-hai),
+  [पूर्णिमा कब है / Upcoming Purnima intervals](https://sanatanparivar.in/purnima-kab-hai),
+  [अमावस्या कब है / Upcoming Amavasya intervals](https://sanatanparivar.in/amavasya-kab-hai):
+  Computed start and end times (IST) of each tithi interval for the next 12 months, plus
+  the days on which that tithi is present at sunrise in New Delhi and where the other
+  11 listed cities differ. These are approximate astronomical intervals, not fasting
+  dates, parana windows or named festivals.
+- [तिथि क्षय और वृद्धि / Skipped and repeated tithis](https://sanatanparivar.in/tithi-kshaya-vriddhi):
+  Sunrise-based (New Delhi) list of tithis that touch no sunrise or two sunrises over
+  the next 12 months, with the tithi-length range from the same calculation.
+- [पंचांग कैसे पढ़ें / How to read a panchang](https://sanatanparivar.in/panchang-kaise-padhen):
+  The five limbs, 27 nakshatras, 27 yogas and 11 karanas, explained; no daily values.
+- [आरती संग्रह / Aarti collection](https://sanatanparivar.in/aarti-sangrah) and
+  [उत्पन्ना एकादशी कथा / Utpanna Ekadashi story summary](https://sanatanparivar.in/ekadashi-vrat-katha):
+  Traditional texts and a summary retelling; wording varies by tradition.
 
 The canonical entry URLs for the daily panchang and calendar are the hubs above.
 Date, month and location query parameters select views within those hubs. Views
@@ -80,7 +95,7 @@ alongside the entry URL when they matter to a result.
 - Sunrise/sunset calculations assume standard atmospheric refraction and
   sea-level elevation. Actual horizon, weather and elevation can affect observed
   times. Displayed minute-level times are estimates, not guaranteed precision.
-- The engine covers tithi, paksha, sunrise, sunset and lunar illumination. It
+- The engine covers tithi, paksha, tithi start/end times, sunrise, sunset and lunar illumination. It
   does not calculate nakshatra, yoga, karana, Hindu lunar months, paran, muhurta
   or festival dates. It is not a complete ritual panchang or an authority for
   fasting and ritual timing.

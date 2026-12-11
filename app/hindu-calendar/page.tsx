@@ -47,6 +47,7 @@ export default async function HinduCalendarPage({ searchParams }: Props) {
         <p>कभी एक ही तिथि दो सूर्योदय पर रहती है और कभी दो सूर्योदय के बीच समाप्त हो जाती है। इस दृश्य में केवल सूर्योदय की तिथि दिखती है; लुप्त तिथि महीने में छूट सकती है। यह कैलेंडर ग्रेगोरियन महीनों में तिथि खोजने का उपकरण है, चैत्र–कार्तिक मास या त्योहारों की प्रमाणित सूची नहीं।</p>
         <p><Link href="/panchang#methodology">गणना विधि और सीमाएँ →</Link> · <Link href="/parv">पर्वों का महत्व →</Link></p>
         <p><Link href="/ekadashi">एकादशी</Link> · <Link href="/purnima">पूर्णिमा</Link> · <Link href="/amavasya">अमावस्या</Link> · <Link href="/tithi">तिथि क्या है?</Link></p>
+        <p>अगले 12 महीनों के तिथि-अंतराल: <Link href="/ekadashi-kab-hai">एकादशी कब है</Link> · <Link href="/purnima-kab-hai">पूर्णिमा कब है</Link> · <Link href="/amavasya-kab-hai">अमावस्या कब है</Link> · <Link href="/tithi-kshaya-vriddhi">तिथि क्षय और वृद्धि</Link> · <Link href="/panchang-kaise-padhen">पंचांग कैसे पढ़ें</Link></p>
       </section>
     </main>
     <SiteFooter />

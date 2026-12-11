@@ -367,6 +367,16 @@ export default function HomeClient({ shlokaIndex, dateLabel }: { shlokaIndex: nu
             <span className="ec-name">पर्व एवं त्योहार</span>
             <span className="ec-desc">वर्षभर के सभी पर्व, व्रत एवं उनका महत्व</span>
           </Link>
+          <Link href="/ekadashi-kab-hai" className="explore-card">
+            <span className="ec-icon">🌙</span>
+            <span className="ec-name">एकादशी कब है</span>
+            <span className="ec-desc">अगले 12 महीनों के तिथि-अंतराल, IST में अनुमानित गणना</span>
+          </Link>
+          <Link href="/aarti-sangrah" className="explore-card">
+            <span className="ec-icon">🪔</span>
+            <span className="ec-name">आरती संग्रह</span>
+            <span className="ec-desc">जगदीश, गणेश, हनुमान और कुंजबिहारी की आरती का पाठ</span>
+          </Link>
         </div>
       </section>
 
