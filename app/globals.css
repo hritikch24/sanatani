@@ -585,3 +585,9 @@ footer{
   border-radius:14px;
 }
 .banner--narrow{max-width:420px;margin-left:auto;margin-right:auto}
+
+/* ── tithi schedule tables (wide, keyboard-scrollable) ── */
+.tbl.tbl-wide{min-width:780px}
+.tbl-caption{caption-side:top;text-align:left;padding:.6rem .85rem;font-family:var(--deva);font-size:.82rem;color:var(--muted);line-height:1.7;border-bottom:1px solid rgba(218,165,32,.3)}
+.tbl-wrap[tabindex]:focus-visible{outline-offset:2px}
+.tbl.tbl-wide td p+p{margin-top:.35rem}

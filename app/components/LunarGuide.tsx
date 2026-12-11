@@ -1,9 +1,13 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import Link from 'next/link';
-import { SacredStrip, SiteNav, SiteFooter, Crumbs, SecOrn, Ld, crumbLd, faqLd, SITE } from './SiteChrome';
+import { SacredStrip, SiteNav, SiteFooter, Crumbs, SecOrn, Ld, articleLd, crumbLd, faqLd, SITE, NAV } from './SiteChrome';
 
-type GuidePath = '/tithi' | '/ekadashi' | '/purnima' | '/amavasya';
+type GuidePath =
+  | '/tithi' | '/ekadashi' | '/purnima' | '/amavasya'
+  | '/ekadashi-kab-hai' | '/purnima-kab-hai' | '/amavasya-kab-hai'
+  | '/tithi-kshaya-vriddhi' | '/panchang-kaise-padhen'
+  | '/ekadashi-vrat-katha' | '/aarti-sangrah';
 
 export type GuideSection = {
   id: string;
@@ -18,6 +22,11 @@ const GUIDES: { href: GuidePath; label: string }[] = [
   { href: '/ekadashi', label: 'एकादशी और पारण का अंतर' },
   { href: '/purnima', label: 'पूर्णिमा और पूर्ण चंद्र' },
   { href: '/amavasya', label: 'अमावस्या और नया चंद्र' },
+  { href: '/ekadashi-kab-hai', label: 'एकादशी: अगले 12 महीने' },
+  { href: '/purnima-kab-hai', label: 'पूर्णिमा: अगले 12 महीने' },
+  { href: '/amavasya-kab-hai', label: 'अमावस्या: अगले 12 महीने' },
+  { href: '/tithi-kshaya-vriddhi', label: 'तिथि क्षय और वृद्धि की सूची' },
+  { href: '/panchang-kaise-padhen', label: 'पंचांग कैसे पढ़ें' },
 ];
 
 export const LUNAR_SOURCES = {
@@ -73,10 +82,11 @@ export const LUNAR_SOURCES = {
   },
 } satisfies Record<string, GuideSource>;
 
-export function lunarMetadata({ path, title, description }: {
+export function lunarMetadata({ path, title, description, imageAlt = 'सनातन परिवार — चंद्र कैलेंडर के हिंदी मार्गदर्शक' }: {
   path: GuidePath;
   title: string;
   description: string;
+  imageAlt?: string;
 }): Metadata {
   return {
     title,
@@ -89,13 +99,16 @@ export function lunarMetadata({ path, title, description }: {
       siteName: 'सनातन परिवार',
       locale: 'hi_IN',
       type: 'article',
-      images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: 'सनातन परिवार — चंद्र कैलेंडर के हिंदी मार्गदर्शक' }],
+      images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: imageAlt }],
     },
     twitter: { card: 'summary_large_image', title, description, images: ['/og-image.jpg'] },
   };
 }
 
-export default function LunarGuide({ path, label, title, symbol, intro, takeaway, sections, faq, sources }: {
+export default function LunarGuide({
+  path, label, title, symbol, intro, takeaway, sections, faq, sources,
+  article, note, showCalendarCards = true, related, sourcesChecked = { iso: '2026-10-04', label: '4 अक्टूबर 2026' }, sourcesIntro, tocLabel = 'इस मार्गदर्शक में',
+}: {
   path: GuidePath;
   label: string;
   title: string;
@@ -105,14 +118,31 @@ export default function LunarGuide({ path, label, title, symbol, intro, takeaway
   sections: GuideSection[];
   faq: { q: string; a: string }[];
   sources: GuideSource[];
+  /** When given, an Article JSON-LD block is emitted alongside FAQPage and BreadcrumbList. */
+  article?: { description: string; section: string; published: string; modified: string };
+  /** Replaces the default calendar-approximation note. */
+  note?: { label: string; text: ReactNode };
+  showCalendarCards?: boolean;
+  related?: { href: string; label: string }[];
+  sourcesChecked?: { iso: string; label: string };
+  sourcesIntro?: string;
+  tocLabel?: string;
 }) {
   const crumbs = [{ href: '/', label: 'मुख्य पृष्ठ' }, { href: path, label }];
+  const relatedLinks = related ?? [
+    ...GUIDES.filter(guide => guide.href !== path),
+    { href: '/parv', label: 'पर्वों का सांस्कृतिक परिचय' },
+  ];
+  const active = NAV.some(item => item.href === path) ? path : undefined;
 
   return (
     <>
-      <Ld data={[crumbLd(crumbs), faqLd(faq)]} />
+      <Ld data={[
+        ...(article ? [articleLd({ slug: path, headline: title, ...article })] : []),
+        crumbLd(crumbs), faqLd(faq),
+      ]} />
       <SacredStrip />
-      <SiteNav />
+      <SiteNav active={active} />
       <main className="art-wrap">
         <Crumbs items={crumbs} />
         <article aria-labelledby="guide-title">
@@ -122,13 +152,20 @@ export default function LunarGuide({ path, label, title, symbol, intro, takeaway
             <p className="art-lead">{intro}</p>
           </header>
 
-          <aside className="note" aria-label="कैलेंडर की गणना और सीमा">
-            <div className="note-label">जानकारी से निर्णय तक</div>
-            <p>{takeaway} सनातन परिवार का कैलेंडर खगोलीय गणना पर आधारित अनुमानित जानकारी देता है।
-              व्रत-दिन, पूजा-मुहूर्त और पारण के लिए अपने नगर व परंपरा का विश्वसनीय पंचांग देखें।</p>
-          </aside>
+          {note ? (
+            <aside className="note" aria-label={note.label}>
+              <div className="note-label">{note.label}</div>
+              <p>{note.text}</p>
+            </aside>
+          ) : (
+            <aside className="note" aria-label="कैलेंडर की गणना और सीमा">
+              <div className="note-label">जानकारी से निर्णय तक</div>
+              <p>{takeaway} सनातन परिवार का कैलेंडर खगोलीय गणना पर आधारित अनुमानित जानकारी देता है।
+                व्रत-दिन, पूजा-मुहूर्त और पारण के लिए अपने नगर व परंपरा का विश्वसनीय पंचांग देखें।</p>
+            </aside>
+          )}
 
-          <div className="art-grid two">
+          {showCalendarCards && <div className="art-grid two">
             <div className="art-card">
               <h2 className="art-h3" style={{ marginTop: 0 }}><Link href="/panchang">आज का पंचांग देखें →</Link></h2>
               <p>दिन की अनुमानित खगोलीय जानकारी को नीचे दिए अर्थ और सीमाओं के साथ पढ़ें।</p>
@@ -137,10 +174,10 @@ export default function LunarGuide({ path, label, title, symbol, intro, takeaway
               <h2 className="art-h3" style={{ marginTop: 0 }}><Link href="/hindu-calendar">हिंदू कैलेंडर देखें →</Link></h2>
               <p>मास के क्रम में तिथियों को समझें; अनुष्ठान की तारीख स्थानीय पंचांग से मिलाएँ।</p>
             </div>
-          </div>
+          </div>}
 
           <nav className="toc" aria-label={`${label} की विषय सूची`}>
-            <h2 className="toc-title">इस मार्गदर्शक में</h2>
+            <h2 className="toc-title">{tocLabel}</h2>
             <ol>
               {sections.map(section => <li key={section.id}><a href={`#${section.id}`}>{section.title}</a></li>)}
               <li><a href="#questions">सामान्य प्रश्न</a></li>
@@ -167,22 +204,21 @@ export default function LunarGuide({ path, label, title, symbol, intro, takeaway
 
           <section className="art-sec" id="sources" aria-labelledby="sources-title">
             <h2 className="art-h2" id="sources-title">स्रोत और आगे की जाँच</h2>
-            <p className="art-p">खगोलीय परिभाषाओं और पंचांग पढ़ने की पद्धति के लिए ये संदर्भ उपयोगी हैं।
-              अनुष्ठान संबंधी विवरण उस स्रोत की परंपरा के अनुसार पढ़ें। स्रोतों की जाँच: <time dateTime="2026-10-04">4 अक्टूबर 2026</time>।</p>
+            <p className="art-p">{sourcesIntro ?? 'खगोलीय परिभाषाओं और पंचांग पढ़ने की पद्धति के लिए ये संदर्भ उपयोगी हैं। अनुष्ठान संबंधी विवरण उस स्रोत की परंपरा के अनुसार पढ़ें।'}
+              {' '}स्रोतों की जाँच: <time dateTime={sourcesChecked.iso}>{sourcesChecked.label}</time>।</p>
             <ul className="art-ul">
               {sources.map(source => <li key={source.href}><a href={source.href}>{source.title}</a> — {source.description}</li>)}
             </ul>
           </section>
         </article>
 
-        <nav className="related" aria-label="चंद्र कैलेंडर के अन्य मार्गदर्शक">
+        <nav className="related" aria-label="संबंधित मार्गदर्शक">
           <SecOrn sym="✦" />
-          <h2 className="related-title">चंद्र कैलेंडर को और समझें</h2>
+          <h2 className="related-title">यह भी पढ़ें</h2>
           <div className="related-grid">
-            {GUIDES.filter(guide => guide.href !== path).map(guide => (
+            {relatedLinks.map(guide => (
               <Link key={guide.href} href={guide.href} className="related-card">{guide.label}</Link>
             ))}
-            <Link href="/parv" className="related-card">पर्वों का सांस्कृतिक परिचय</Link>
           </div>
         </nav>
       </main>

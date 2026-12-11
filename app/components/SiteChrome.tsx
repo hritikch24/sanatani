@@ -14,6 +14,10 @@ export const NAV = [
   { href: '/mandir', label: 'तीर्थ एवं मंदिर' },
   { href: '/sanskar', label: '16 संस्कार' },
   { href: '/parv', label: 'पर्व एवं त्योहार' },
+  { href: '/ekadashi-kab-hai', label: 'एकादशी कब है' },
+  { href: '/purnima-kab-hai', label: 'पूर्णिमा कब है' },
+  { href: '/amavasya-kab-hai', label: 'अमावस्या कब है' },
+  { href: '/aarti-sangrah', label: 'आरती संग्रह' },
   { href: '/shloka', label: 'दैनिक श्लोक' },
 ];
 
@@ -109,7 +113,7 @@ export function Ld({ data }: { data: object | object[] }) {
 }
 
 export function articleLd(o: {
-  slug: string; headline: string; description: string; section: string; modified: string;
+  slug: string; headline: string; description: string; section: string; modified: string; published?: string;
 }) {
   return {
     '@context': 'https://schema.org',
@@ -119,7 +123,7 @@ export function articleLd(o: {
     inLanguage: 'hi',
     articleSection: o.section,
     mainEntityOfPage: { '@type': 'WebPage', '@id': `${SITE}${o.slug}` },
-    datePublished: '2026-08-29',
+    datePublished: o.published ?? '2026-08-29',
     dateModified: o.modified,
     author: { '@type': 'Organization', name: 'सनातन परिवार', url: SITE },
     publisher: {
