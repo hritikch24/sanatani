@@ -1,7 +1,15 @@
+import type { Metadata } from 'next';
 import HomeClient from './HomeClient';
+import { metadata as base } from './layout';
 import { getIndiaDate } from './lib/panchang';
 
 export const revalidate = 300;
+
+// The layout's relative canonical './' resolves to /index on the homepage; pin it to the root URL.
+export const metadata: Metadata = {
+  alternates: { canonical: '/' },
+  openGraph: { ...(base.openGraph as object), url: '/' },
+};
 
 export default function HomePage() {
   const date = getIndiaDate();
