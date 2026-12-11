@@ -73,3 +73,11 @@ Search Console daily dates and database timestamps may use different time bases;
 - Before deployment: verify the integrated calendar links, sitemap and FAQ output; capture the baseline; review content and compiled output.
 - First week after deployment: inspect all canonical URLs, confirm source/calendar links, record indexing and analytics availability, and submit the updated sitemap to both engines.
 - At 28 and 56 completed days: compare consistent measurements, review reader query gaps, and make focused factual improvements. Publish a new guide only if it answers a distinct question with reviewed sources.
+
+## Addendum, 12 December 2026: computed tithi-interval pages
+
+Seven pages were added after an India search review (see `docs/INDIA-SEO-PLAN-12DEC.md` and `docs/INDIA-SEO-REPORT-12DEC.md`): `/ekadashi-kab-hai`, `/purnima-kab-hai`, `/amavasya-kab-hai`, `/tithi-kshaya-vriddhi`, `/panchang-kaise-padhen`, `/aarti-sangrah`, `/ekadashi-vrat-katha`.
+
+The first four publish **computed tithi intervals** (start and end in IST, sunrise-labelled day for New Delhi, differences across the 12 listed cities) from `app/lib/tithi-schedule.ts`, which uses the same astronomy-engine basis as `/panchang`. They still publish no festival date, Ekadashi name, vrat day, parana, muhurta or lunar-month name, so the rule above against deriving those from this engine is respected. Because they do publish minute-level times, rule 5 of the accuracy workflow applies: a qualified reviewer should confirm the wording and the sample comparison before the pages are promoted. The 12 December 2026 sample comparison against Drik Panchang (New Delhi, 2027 Ekadashi, Purnima and Amavasya) found start and end times 1 to 2 minutes later in this engine, consistently; no offset was applied. Re-run that comparison whenever the engine or its dependency changes, and when `SearchMoonPhase` or `SearchRiseSet` options change.
+
+The earlier statement that the guides publish no date table applies to the original four guides (`/tithi`, `/ekadashi`, `/purnima`, `/amavasya`); those remain explanatory.
